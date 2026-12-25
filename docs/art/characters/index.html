@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bamfield character mock-ups</title>
+<meta name="claude:search" content="Interactive pixel-art character designer for a seaside game set in Bamfield. Pick one of nine characters (pirate, surfer, marine researcher, hippie, animal lover, fisherperson, forager, tradesperson, summer person), each with a sea-creature trait, and change skin, hair, build, outfit colour, clothing upgrades and what they wear. A dress-up tool or character creator with a dock scene.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f2322);--ink:light-dark(#142b2b,#eaf3ee);--soft:light-dark(#4a6160,#a9c2bd);--line:light-dark(#bccdc9,#34524f);--chip:light-dark(#eaf1ee,#1b3634);--deep:#17595d;--hot:#d8431f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans","Atkinson Hyperlegible",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,44px)}h2{font-size:28px}p{margin:0}
+canvas{image-rendering:pixelated;display:block}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,2vw)}
+header{background:var(--deep);color:#fff;padding-top:24px}
+header p{margin-top:6px;color:#d5e9e4;max-width:66ch}
+#cast{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding-block:14px 0}
+#cast button{background:none;border:0;border-bottom:6px solid transparent;color:#fff;padding:6px 2px 8px;font:inherit;font-size:14px;line-height:1.2;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px}
+#cast canvas{width:100%;max-width:128px;height:auto}
+#cast button:hover{background:#ffffff1c}#cast [aria-pressed=true]{background:#ffffff2b;border-color:#ffb27d;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:32px;padding-block:28px 36px}
+#stage{width:100%;height:auto;margin-inline:auto;border-radius:6px}
+#who{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:14px}
+#trait{color:var(--soft)}#trait b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.acts{margin-top:14px}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{padding:0;font-weight:700;margin-bottom:6px}
+.b{min-height:44px;min-width:44px;padding:6px 14px;border:2px solid var(--line);border-radius:6px;background:var(--chip);color:var(--ink);font:inherit;cursor:pointer}
+.b:hover{border-color:var(--soft)}
+.b[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.b.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.sw{padding:0;width:44px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.sw[aria-pressed=true]{background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border-color:var(--bg);outline:3px solid var(--hot)}
+.face{padding:2px;background:#8fb2ac}.face[aria-pressed=true]{background:#8fb2ac;border-color:var(--bg);outline:3px solid var(--hot)}
+.face canvas{width:60px;height:56px}
+button:focus-visible{outline:3px solid #ffb27d;outline-offset:2px}
+.up{background:var(--chip);padding-block:28px 36px}
+.up p{color:var(--soft);margin-top:4px;max-width:66ch}
+#tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+#tiers button{border:3px solid transparent;background:#8fb2ac;color:#10201f;border-radius:6px;padding:10px 4px;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:6px}
+#tiers canvas{width:100%;max-width:256px;height:auto}#tiers [aria-pressed=true]{border-color:var(--hot);font-weight:700}
+@media(min-width:861px){main>section:first-child{position:sticky;top:16px;align-self:start}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:18px}
+#cast{display:flex;overflow-x:auto;scroll-snap-type:x proximity}#cast button{flex:0 0 92px;scroll-snap-align:start}}
+@media(max-width:520px){#tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Bamfield characters</h1>
+<p>Nine locals, each part sea creature. Pick one and change them.</p>
+<div id="cast" role="group" aria-label="Characters"></div>
+</div></header>
+<main class="in">
+<section aria-label="Preview">
+<canvas id="stage" width="176" height="124" role="img" aria-label="The chosen character on a dock"></canvas>
+<div id="who"><h2 id="name"></h2><p id="trait"></p></div>
+<div class="row acts">
+<button class="b go" id="swim" aria-pressed="false">Go for a swim</button>
+<button class="b" id="shuffle">Shuffle look</button>
+<button class="b" id="reset">Reset</button>
+<button class="b" id="copy">Copy look</button>
+</div>
+</section>
+<section id="controls" aria-label="Look"></section>
+</main>
+<section class="up"><div class="in">
+<h2>Clothing upgrades</h2>
+<p>Clothes belong to the character and get better. The sea-creature part is their body, so it stays when the clothes come off.</p>
+<div id="tiers"></div>
+</div></section>
+<script src="charkit.js"></script>
+<script>
+{
+const K = Charkit, $ = (i) => document.getElementById(i), KEY = "bamfield-characters-v1";
+const cap = (s) => s[0].toUpperCase() + s.slice(1), clothes = ["hat", "top", "bottom", "feet"];
+const SLOT = { hat: "Hat", top: "Top", bottom: "Bottoms", feet: "Shoes", item: "Item" };
+const fresh = () => ({ id: "pirate", swim: false, looks: Object.fromEntries(K.ORDER.map((i) => [i, K.defaults(i)])) });
+let S = fresh(), frame = 0, blink = false;
+const load = (d) => { if (d && K.CHARACTERS[d.id] && d.looks) { S = { ...S, id: d.id, swim: !!d.swim }; for (const i of K.ORDER) S.looks[i] = { ...S.looks[i], ...d.looks[i] }; } };
+const look = () => S.looks[S.id];
+const sprite = (id, lk, o) => { const c = document.createElement("canvas"); c.width = K.W; c.height = K.H; c.getContext("2d").putImageData(new ImageData(K.rgba(K.draw(id, lk, o)), K.W, K.H), 0, 0); return c; };
+const show = (c, id, lk) => { c.width = K.W; c.height = K.H; c.getContext("2d").drawImage(sprite(id, lk), 0, 0); };
+
+// The dock at Bamfield, drawn once at low resolution.
+const scene = document.createElement("canvas"); scene.width = 176; scene.height = 124;
+{
+  const x = scene.getContext("2d"), R = (c, a, b, w, h) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
+  [["#a9cfd3", 0, 16], ["#bddad6", 16, 12], ["#d3e4d6", 28, 10], ["#ebe9d0", 38, 16]].forEach(([c, y, h]) => R(c, 0, y, 176, h));
+  R("#f4f3e6", 18, 11, 26, 3); R("#f4f3e6", 23, 9, 14, 2); R("#f4f3e6", 122, 17, 32, 3); R("#f4f3e6", 130, 15, 13, 2);
+  const ridge = (c, y, f) => { for (let i = 0; i < 176; i++) { const h = Math.round(f(i)); R(c, i, y - h, 1, h + 14); } };
+  ridge("#8fb3ae", 48, (i) => 11 + 6 * Math.sin(i / 23) + 3 * Math.sin(i / 9));
+  ridge("#5d8f83", 52, (i) => 8 + 4 * Math.sin(i / 17 + 2) + ((i * 7) % 5) * 0.8);
+  ridge("#2f6655", 58, (i) => 5 + 3 * Math.sin(i / 12 + 4) + (3 - Math.abs((i % 7) - 3)) * 1.7);
+  [[14, "#b4452f"], [31, "#e9e4d2"], [136, "#3d7d8c"], [154, "#c98a3c"]].forEach(([a, c]) => { R("#4b3a33", a, 58, 1, 6); R("#4b3a33", a + 10, 58, 1, 6); R(c, a - 1, 51, 13, 8); R("#5b4a45", a - 2, 49, 15, 2); R("#6e5b52", a, 47, 11, 2); R("#ffe9a8", a + 2, 53, 2, 3); R("#ffe9a8", a + 7, 53, 2, 3); });
+  [["#4f9c9b", 60, 9], ["#3b8a8d", 69, 12], ["#2b757b", 81, 16]].forEach(([c, y, h]) => R(c, 0, y, 176, h));
+  for (let i = 0; i < 70; i++) { const y = 62 + ((i * 11) % 34); R(y < 72 ? "#8cc6bf" : "#57a5a2", (i * 47) % 176, y, 3 + (i % 5), 1); }
+  R("#3a2a27", 0, 96, 176, 28);
+  for (let r = 0; r < 4; r++) { const y = 97 + r * 7; R(["#b08a62", "#a67f58", "#9a744f", "#8d6946"][r], 0, y, 176, 6); R("#c9a57a", 0, y, 176, 1); for (let i = (r * 37) % 60; i < 176; i += 61) { R("#4d372d", i, y, 1, 6); R("#5f4636", i - 3, y + 2, 1, 1); R("#5f4636", i + 3, y + 2, 1, 1); } for (let i = 0; i < 9; i++) R("#7d5b3e", (i * 53 + r * 29) % 176, y + 2 + (i % 3), 7, 1); }
+  for (const a of [6, 160]) { R("#3a2a27", a - 1, 80, 11, 30); R("#7b5a42", a, 81, 9, 28); R("#a17a58", a, 81, 3, 28); R("#d8c39b", a, 79, 9, 3); R("#e9dcb8", a - 1, 89, 11, 1); R("#cbb88c", a - 1, 91, 11, 1); }
+  x.fillStyle = "#ffffff"; [[163, 74, 4, 3], [161, 72, 3, 3], [166, 76, 4, 1]].forEach((a) => x.fillRect(...a)); R("#8d9aa0", 165, 74, 4, 2); R("#e8902f", 159, 73, 2, 1); R("#1d1a2b", 162, 73, 1, 1); R("#e8902f", 164, 77, 1, 2);
+}
+const pile = (x, px, off) => {
+  const c = K.CHARACTERS[S.id].dyes[look().dye], y0 = 113; let y = y0;
+  const put = (col, h, w) => { const r = K.ramp(col).map((v) => Array.isArray(v) ? `rgb(${v})` : v); y -= h; const a = px + Math.floor((20 - w) / 2); x.fillStyle = r[0]; x.fillRect(a - 1, y - 1, w + 2, h + 2); x.fillStyle = r[2]; x.fillRect(a, y, w, h); x.fillStyle = r[3]; x.fillRect(a, y, w, 1); x.fillStyle = r[1]; x.fillRect(a + w - 5, y + 1, 5, h - 1); y -= 1; };
+  if (off.includes("feet")) { put("#5a4334", 4, 8); y = y0; x.fillStyle = "#2b2228"; x.fillRect(px + 23, y0 - 8, 5, 8); x.fillRect(px + 30, y0 - 8, 5, 8); x.fillStyle = "#7a5a45"; x.fillRect(px + 24, y0 - 7, 3, 6); x.fillRect(px + 31, y0 - 7, 3, 6); }
+  if (off.includes("bottom")) put("#56616b", 4, 20);
+  if (off.includes("top")) { put(c[0], 5, 20); put(c[1], 3, 18); }
+  if (off.includes("hat")) { put(c[0], 1, 18); y++; put(c[0], 4, 10); }
+};
+function stage() {
+  const x = $("stage").getContext("2d"), lk = look(), all = S.swim ? [...K.SLOTS] : lk.off;
+  x.drawImage(scene, 0, 0);
+  const sp = sprite(S.id, { ...lk, off: all }, { frame, blink });
+  if (S.swim) {
+    const oy = 33 + frame, cut = 49; x.drawImage(sp, 0, 0, 64, cut, 74, oy, 64, cut);
+    x.globalAlpha = 0.28; x.drawImage(sp, 0, cut, 64, 12, 74, oy + cut, 64, 12); x.globalAlpha = 1;
+    x.fillStyle = "#d9f1ea"; x.fillRect(90 - frame * 2, 82, 9, 1); x.fillRect(113, 82, 10 + frame * 2, 1); x.fillRect(96, 84 + frame, 22, 1);
+    pile(x, 32, clothes);
+  } else {
+    x.fillStyle = "#3a2a2766"; x.fillRect(74, 109, 30, 3); x.fillRect(78, 112, 22, 1);
+    x.drawImage(sp, 56, 35); const off = clothes.filter((s) => lk.off.includes(s)); if (off.length) pile(x, 122, off);
+  }
+}
+const btn = (g, v, label, on, cls = "", style = "", inner = label) => `<button class="b ${cls}" id="${g}-${v}" data-g="${g}" data-v="${v}" aria-pressed="${on}" aria-label="${label}" title="${label}" style="${style}">${inner}</button>`;
+const set = (t, inner) => `<fieldset><legend>${t}</legend><div class="row">${inner}</div></fieldset>`;
+function controls() {
+  const l = look(), c = K.CHARACTERS[S.id], sw = (g, o) => Object.entries(o).map(([k, v]) => btn(g, k, cap(k), l[g] === k, "sw", Array.isArray(v) ? `--a:${v[0]};--b:${v[1]}` : `--a:${v};--b:${v}`, "")).join("");
+  $("controls").innerHTML = set("Skin", sw("skin", K.SKINS))
+    + set("Hair", K.HAIRS.map((h) => btn("hair", h, cap(h), l.hair === h, "face", "", "<canvas></canvas>")).join(""))
+    + set("Hair colour", sw("hairCol", K.HAIR_COLOURS))
+    + set("Facial hair", K.BEARDS.map((b) => btn("beard", b, cap(b), l.beard === b)).join(""))
+    + set("Build", Object.keys(K.BUILDS).map((b) => btn("build", b, cap(b), l.build === b)).join(""))
+    + set("Outfit colours", sw("dye", c.dyes))
+    + set("Wearing", K.SLOTS.map((s) => btn("off", s, SLOT[s], !S.swim && !l.off.includes(s))).join(""))
+    + set("Under the clothes", btn("base", "band", "Shorts and top", l.base === "band") + btn("base", "shorts", "Just shorts", l.base === "shorts"));
+  K.HAIRS.forEach((h) => { const v = $("hair-" + h).firstChild; v.width = 30; v.height = 28; v.getContext("2d").drawImage(sprite(S.id, { ...l, hair: h, off: K.SLOTS }), -17, -13); });
+}
+function rest() {
+  const c = K.CHARACTERS[S.id], l = look();
+  $("name").textContent = c.name; $("trait").innerHTML = `<b>${c.creature}.</b> ${c.trait}.`;
+  $("swim").textContent = S.swim ? "Back on the dock" : "Go for a swim"; $("swim").setAttribute("aria-pressed", S.swim);
+  K.ORDER.forEach((i) => { const b = $("cast-" + i); b.setAttribute("aria-pressed", i === S.id); show(b.firstChild, i, { ...S.looks[i], off: [] }); });
+  const bare = S.swim || K.SLOTS.every((s) => l.off.includes(s));
+  $("tiers").innerHTML = ["No clothes on", ...c.tiers].map((n, t) => `<button id="tier-${t}" data-t="${t}" aria-pressed="${t ? !bare && l.tier === t : bare}"><canvas></canvas><span>${t ? `Level ${t}: ${n}` : n}</span></button>`).join("");
+  [0, 1, 2, 3].forEach((t) => show($("tier-" + t).firstChild, S.id, { ...l, tier: t || 1, off: t ? [] : K.SLOTS }));
+}
+function render() { const f = document.activeElement?.id; controls(); rest(); stage(); if (f && $(f)) $(f).focus({ preventScroll: true }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+$("cast").innerHTML = K.ORDER.map((i) => `<button id="cast-${i}" data-id="${i}"><canvas></canvas><span>${K.CHARACTERS[i].name}</span></button>`).join("");
+$("cast").onclick = (e) => { const b = e.target.closest("button"); if (b) { S.id = b.dataset.id; S.swim = false; render(); } };
+$("controls").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return; const { g, v } = b.dataset, l = look();
+  if (g === "off") { if (S.swim) { S.swim = false; l.off = K.SLOTS.filter((s) => s !== v); } else l.off = l.off.includes(v) ? l.off.filter((s) => s !== v) : [...l.off, v]; } else l[g] = v;
+  render();
+};
+$("tiers").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const t = +b.dataset.t; S.swim = false; look().off = t ? [] : [...K.SLOTS]; if (t) look().tier = t; render(); };
+$("swim").onclick = () => { S.swim = !S.swim; render(); };
+$("reset").onclick = () => { S.looks[S.id] = K.defaults(S.id); S.swim = false; render(); };
+$("shuffle").onclick = () => { const p = (o) => { const k = Array.isArray(o) ? o : Object.keys(o); return k[Math.floor(Math.random() * k.length)]; }; Object.assign(look(), { skin: p(K.SKINS), hair: p(K.HAIRS), hairCol: p(K.HAIR_COLOURS), beard: p(K.BEARDS), build: p(K.BUILDS), dye: p(K.CHARACTERS[S.id].dyes) }); render(); };
+$("copy").onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(JSON.stringify({ character: S.id, ...look() })); } catch { ok = false; } $("copy").textContent = ok ? "Copied" : "Copy blocked"; setTimeout(() => ($("copy").textContent = "Copy look"), 1500); };
+
+const start = (d) => {
+  try { load(JSON.parse(localStorage.getItem(KEY))); } catch {}
+  load(d); render();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { let n = 0; setInterval(() => { n++; frame = n >> 1 & 1; blink = n % 11 === 0; stage(); }, 380); }
+};
+const hot = window.claude?.hot; hot?.snapshot?.(() => S);
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
