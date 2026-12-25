@@ -31,6 +31,9 @@ on it.
 - **Zoom is smooth and in perspective.** Distance runs from 3.5 to 42 tiles, 9 by default,
   with a 55 degree field of view. In a window 900 pixels tall, a person (about 1.7 tiles)
   is roughly 165 screen pixels tall by default, 420 fully zoomed in and 35 zoomed out.
+- **On screen a sprite must be shorter than that.** The default camera looks down 43 degrees,
+  which shortens 3D objects by about a quarter. To match them, a person is about 120 pixels
+  tall, so 3 screen pixels to 1, not the 4 used on sheets before the integration test.
 - **So pixel size isn't constant now.** A sprite placed in this scene would change pixel
   size with every zoom step and with distance.
 - **The scene is smoothed** (`antialias: true`), which softens hard pixel edges.

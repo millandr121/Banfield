@@ -1,7 +1,8 @@
 # Base human
 
 **Status:** **approved design** (2026-12-25): [base reference](approved-base-reference/README.md).
-The [other views](views-proposed/README.md) are proposed and waiting for review.
+The [other views](views-proposed/README.md) are proposed and waiting for review,
+after an [integration test](integration-test/README.md) in the 3D world.
 
 - [Round 1](round-1-exploratory/README.md): four body types. D chosen as the anatomy.
 - [Round 2](round-2-exploratory/README.md): four treatments of D. C and D both liked.

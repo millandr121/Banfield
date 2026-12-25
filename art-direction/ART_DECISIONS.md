@@ -6,7 +6,9 @@ Copy `templates/DECISION.md` for a new entry.
 ## Current phase
 
 **Phase 1: base human.** The design is approved. Its other views are proposed and waiting for
-review: `characters/00-base-human/views-proposed/`. No character archetypes until the owner
+review: `characters/00-base-human/views-proposed/`. The owner agrees they look like the same
+person, but paused production approval until the character is proven inside the 3D world:
+`characters/00-base-human/integration-test/`. No full animation system yet. No character archetypes until the owner
 says so: "Let's build the underlying character properly before expanding the roster."
 
 ## Approved
@@ -42,6 +44,11 @@ says so: "Let's build the underlying character properly before expanding the ros
   base human reference." Treatment A at 40 pixels with separate facial-hair layers, and "the
   consistency of the underlying character is particularly important". It is the foundation
   for all character development. `references/approved/base-human/`.
+
+- **2026-12-25: This is a 3D world with 2D pixel-art characters**, "not a conventional 2D
+  game".
+- **2026-12-25: Mirroring must never reverse the light.** Left-facing views are lit from the
+  same world direction as the others.
 
 No environment, and no palette beyond this character's own colours, has been approved.
 
@@ -115,9 +122,10 @@ Don't bring these back.
   they stay as visible features or soften into clothing, shape and colour.
 - **How should the game keep one pixel size?** The present camera zooms smoothly in 3D. See
   `PIXEL_RULES.md`.
-- The views other than three-quarter front, and whether left-facing views are mirrored or
-  relit by hand.
-- How eye-level views work with a camera that looks down at about 43 degrees by default.
+- Production approval of the views other than three-quarter front.
+- The default camera distance and tilt, and how steep the camera may go. See the findings in
+  `characters/00-base-human/integration-test/`.
+- What happens when a house or tree hides the player.
 - The world's palette.
 
 ## Superseded
