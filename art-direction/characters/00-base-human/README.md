@@ -1,6 +1,7 @@
 # Base human
 
-**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
+**Status:** no design approved. Round 1 is waiting for
+feedback: [round-1-exploratory](round-1-exploratory/README.md).
 
 ## Exploration 1 (superseded)
 

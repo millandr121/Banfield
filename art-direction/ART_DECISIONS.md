@@ -5,8 +5,9 @@ Copy `templates/DECISION.md` for a new entry.
 
 ## Current phase
 
-**Direction set. The first design phase has not been chosen yet.** The owner's brief of
-2026-12-25 was cut off at the word "Our", so the rest of it is still to come.
+**Phase 1: base human.** Round 1 (options A to D) is exploratory and waiting for the
+owner's feedback: `characters/00-base-human/round-1-exploratory/`. Hair customization,
+clothing progression and occupations don't start until the owner approves a base human.
 
 ## Approved
 
