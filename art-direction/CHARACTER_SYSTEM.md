@@ -30,14 +30,22 @@ colour and construction. Avoid gimmicky, literal creature costumes.
 ## Customization the owner has asked for
 
 - Skin colour, a few hair choices, physique choices and clothing choices.
+- Facial hair: clean-shaven, stubble, short beard or fuller beard. It is a layer on top of
+  an unchanged face, and any character can wear it, whatever their gender.
 - Clothes belong to the character and are upgraded. There is no random wearable loot.
 - Clothes can come off, to hand to an NPC for mending or to keep dry while swimming, so
   everyone has a base body underneath.
+
+The principle is one recognisable human with interchangeable features, not separate drawings
+of slightly different people.
+
+Idea for later, not to be built yet: facial hair that optionally grows over time. The four
+options are ordered from none to full, so they could serve as its stages.
 
 Assumption, not confirmed: the base body wears a plain undergarment with no anatomy drawn,
 because children may play.
 
 ## Not decided yet
 
-Proportions, sprite size, number of builds and hair choices, clothing slots, number of
+Number of builds and hair choices, clothing slots, number of
 upgrade levels, and how strongly the coastal influences show.

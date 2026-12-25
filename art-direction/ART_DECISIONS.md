@@ -7,7 +7,8 @@ Copy `templates/DECISION.md` for a new entry.
 
 **Phase 1: base human.** Round 1 is closed: the owner chose D as the direction to develop.
 Round 2 is closed: the owner liked both C and D, with C as the main visual foundation.
-Round 3 combines them and is exploratory: `characters/00-base-human/round-3-exploratory/`.
+Round 3 is closed: the owner chose treatment A, which is round 2's C refined.
+A base reference is proposed, not approved: `characters/00-base-human/proposed-base-reference/`.
 Occupations, hair customization and clothing progression don't start until the owner
 approves a base human.
 
@@ -31,7 +32,16 @@ approves a base human.
   winner from round 1... Keep D as the anatomical foundation." Chosen as a direction, not as
   a finished design. Sprite: `characters/00-base-human/round-1-exploratory/`.
 
-No character, palette, environment or sprite size has been approved.
+- **2026-12-25: People are 40 pixels tall, as the working height.** "Let's establish 40
+  pixels as our working character height." Smaller display sizes can be optimized later,
+  "without redesigning the character's proportions".
+- **2026-12-25: Base human round 3, treatment A is the foundation.** "Let's use that as our
+  foundation." The finished design still needs the owner's review.
+- **2026-12-25: Facial hair is an interchangeable layer on one unchanged character**:
+  clean-shaven, stubble, short beard, fuller beard. Face, head shape, proportions and
+  identity stay the same. It is available to any character, whatever their gender.
+
+No finished character, palette or environment has been approved.
 
 ## Liked by the owner
 
@@ -62,6 +72,12 @@ From base human round 2 (neither is finally approved):
   occupied pixels and have recognizable characters than force 32 pixels and lose their
   humanity."
 
+From base human round 3, treatment A:
+
+- No visible mouth, and an "understated, mysterious quality"
+- A face recognisable "through its underlying structure, nose, hair and silhouette"
+- Idea for later, not to be built yet: characters could optionally grow facial hair over time
+
 ## Rejected
 
 Don't bring these back.
@@ -86,6 +102,8 @@ Don't bring these back.
   the 32 and 28 pixel sprites.
 - Making features visible by exaggerating them, enlarging eyes, adding a heavy outline or
   simply darkening the beard
+- Facial detail added "simply because there's room for it"
+- Facial hair that changes the face underneath or makes someone look like another person
 - Repeated rounds of abstract mannequins with tiny anatomical differences
 
 ## Open
@@ -95,7 +113,7 @@ Don't bring these back.
   they stay as visible features or soften into clothing, shape and colour.
 - **How should the game keep one pixel size?** The present camera zooms smoothly in 3D. See
   `PIXEL_RULES.md`.
-- Sprite size, facings, palette and outline style.
+- Facings, palette and outline style.
 
 ## Superseded
 
