@@ -1,14 +1,11 @@
 # Forager
 
-- **Kit id:** `forager`
-- **Status:** mock-up, waiting for the owner's approval
-- **Creature:** Lewis's moon snail
-- **Trait:** A spiral shell on the back, overgrown with mushrooms, and two feelers.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-Mushrooms push up through whatever is worn, and spores drift off as they move.
+Liked: spores and mushrooms growing on them. How literal it should be is open.
 
-Owner's words: "maybe the forager has spores and mushrooms growing on them"
+## Exploration 1 (superseded)
 
-![Undressed, then levels 1 to 3, in each colourway](sheet.png)
+Kept for history. Too detailed and too literal for the current direction.
 
-Left to right: undressed, level 1, level 2, level 3. Each row is a colourway.
+![Exploration 1](sheet.png)

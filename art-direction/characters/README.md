@@ -1,11 +1,10 @@
 # Characters
 
-- `charkit.js` draws every character. It is the source of truth for the art.
-- `index.html` is the interactive mock-up page. Open it in a browser.
-- Each numbered folder holds notes and a rendered `sheet.png`.
+Each numbered folder belongs to one person. Put new exploratory concepts for them there.
+See `../CHARACTER_SYSTEM.md` for the philosophy.
 
-After changing the kit, refresh the sheets and palettes from the repo root:
+## Exploration 1 (superseded)
 
-```bash
-node .claude/skills/banfield-art/scripts/contact-sheet.cjs --export
-```
+`charkit.js`, `index.html`, `contact-sheet.cjs` and every `sheet.png` are from an earlier,
+more detailed direction. They are kept for history only: don't extend them or copy their
+style. The sheets can be redrawn with `node art-direction/characters/contact-sheet.cjs --export`.

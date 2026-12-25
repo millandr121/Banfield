@@ -1,48 +1,61 @@
 # Art bible
 
-What Banfield looks like and why. Start here.
+What this game looks like and why. Anything here is the owner's stated direction unless
+it is marked as an assumption.
 
-- `PIXEL_RULES.md`: how to draw a sprite
-- `CHARACTER_SYSTEM.md`: bodies, sea-creature traits, clothes and upgrades
-- `ART_DECISIONS.md`: what has been decided, and what is still open
+- `ART_DECISIONS.md`: current phase, approvals, rejections and open questions
+- `PIXEL_RULES.md`: how sprites are made and how the game displays them
+- `CHARACTER_SYSTEM.md`: people, clothing and customization
 
-## The idea
+The `coastal-art-director` skill sets out how the work is done.
 
-Banfield is a pixel-art 2.5D game set in Bamfield, on the outer coast of
-Vancouver Island. The people who live there have grown partly into sea creatures
-that match how they live. The look is chunky, warm and a bit odd: friendly
-working-harbour folk first, creature second. Aim for a real person from the coast
-with one strange thing about them.
+## Direction
 
-## What makes it ours
+**Minimal pixel art** for an original coastal MMORPG set in Bamfield, British Columbia.
 
-- **Silhouette first.** Each character must be recognisable as a solid shape. One
-  big shape idea each (shell, claw, board, wide hat) beats many small details.
-- **Locals are muted, visitors are loud.** Locals use cold-water species and
-  weathered colours: cedar, kelp, oilskin, rust. The summer person is a tropical
-  fish in neon and white, so they stand out in any crowd. Keep saturated pink,
-  cyan and lime for seasonal people, or that signal is lost.
+The world should feel like a living coastal community with a subtle folkloric identity:
+mature, atmospheric, human and distinctive, without becoming grimdark or overly
+realistic.
 
-## References
+## Primary inspiration: Kingdom: New Lands
 
-The owner named these as good references. Borrow the principles, never the assets.
-These notes come from general knowledge of the games, not from a fresh study of
-screenshots, so ask the owner what they like about each when it matters.
+We use its visual philosophy, not its assets or characters. What the owner likes:
 
-- **Kingdom: New Lands**: layered backdrops that slide at different speeds, water
-  that mirrors the shore, and a mood that shifts with the time of day.
-- **The Last Night**: pixel characters in a deep scene with strong light. Dark
-  foregrounds, haze between layers, and lamps that pick out edges.
-- **Thimbleweed Park**: big readable heads, clear personalities, ordinary people
-  who are slightly strange, rich backgrounds.
+- Small, minimally detailed characters
+- Strong, recognisable silhouettes
+- Characters that are readable without excessive detail
+- Atmospheric, cinematic environments
+- Intentional pixel placement
+- Restrained colour palettes
+- A mature, cohesive artistic identity
+- Characters that feel naturally integrated into their surroundings
 
-In practice: draw characters in neutral light, then let the scene light them. The
-preview in `characters/index.html` shows how (`MOODS`, `light`, the reflection loop, the warm
-edge facing the lamp). Light falls off in flat steps so that it stays pixel art.
-Whether characters keep the dark outline is undecided; the page has a switch.
+The owner earlier also named The Last Night and Thimbleweed Park as good references. They
+are secondary. Where they conflict with the list above, such as Thimbleweed Park's large
+heads, the list wins.
 
-## Places, creatures and objects
+## The world
 
-They follow `PIXEL_RULES.md` and share the character scale:
-a door is about 60 pixels tall. For places, use OpenStreetMap and open elevation
-data only. Never copy Google Earth or Google Maps imagery, which is licensed.
+- Pacific Northwest coastal life
+- Weathered buildings, rain, ocean and forest
+- Salt-stained clothing and natural materials
+- Coastal workers, surfers, fisherpeople, researchers, foragers and seasonal visitors
+- A little mystery
+- Subtle marine and forest influences
+
+## What it must not be
+
+- Detailed 64 to 128 pixel tall RPG characters
+- Generic fantasy RPG artwork, excessive fantasy armour or generic medieval clothing
+- Chibi mobile-game characters
+- Overly cute farming simulator aesthetics
+- Painterly illustrations pretending to be pixel art
+- Noisy, overly detailed sprites
+- Anime characters, or large expressive cartoon eyes
+- Inconsistent pixel sizes
+- Gimmicky, literal creature costumes
+
+## Sources
+
+Use OpenStreetMap and open elevation data for real places. Google Earth and Google Maps
+imagery is licensed and must not be used in the game.

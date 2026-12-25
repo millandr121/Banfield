@@ -1,9 +1,9 @@
 # Base human
 
-The body everyone shares, with no sea-creature part. Clothes and traits are fitted
-to it, so a change here changes all nine characters.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-![Four builds in six skin tones](sheet.png)
+## Exploration 1 (superseded)
 
-Across: lean, curvy, strong, round. Down: the six skin tones. The plain grey base
-layer is always drawn.
+Kept for history. Too detailed and too literal for the current direction.
+
+![Exploration 1](sheet.png)

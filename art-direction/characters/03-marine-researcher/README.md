@@ -1,14 +1,11 @@
 # Marine researcher
 
-- **Kit id:** `researcher`
-- **Status:** mock-up, waiting for the owner's approval
-- **Creature:** Deep-sea lanternfish
-- **Trait:** Glowing lure over the head, light spots on the cheeks and arms.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-Oversized shiny gumboots, a beanie and a wool sweater. The lure lights their face at night.
+Liked: big gumboots, a beanie and perhaps a wool sweater.
 
-Owner's words: "big juicy gumboots... and a beanie, and maybe a wool sweater"
+## Exploration 1 (superseded)
 
-![Undressed, then levels 1 to 3, in each colourway](sheet.png)
+Kept for history. Too detailed and too literal for the current direction.
 
-Left to right: undressed, level 1, level 2, level 3. Each row is a colourway.
+![Exploration 1](sheet.png)

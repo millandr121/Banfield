@@ -1,12 +1,9 @@
 # Surfer
 
-- **Kit id:** `surfer`
-- **Status:** mock-up, waiting for the owner's approval
-- **Creature:** Pacific spiny dogfish
-- **Trait:** Swept dorsal fin, fins on the forearms, gills on the ribs.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-In the water all year. The board is the tall shape beside them.
+## Exploration 1 (superseded)
 
-![Undressed, then levels 1 to 3, in each colourway](sheet.png)
+Kept for history. Too detailed and too literal for the current direction.
 
-Left to right: undressed, level 1, level 2, level 3. Each row is a colourway.
+![Exploration 1](sheet.png)

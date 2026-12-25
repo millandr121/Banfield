@@ -1,5 +1,5 @@
 # Characters
 
-Character sprites, one folder per character, exported from `art-direction/characters/charkit.js` once a design is approved.
+Production-ready character sprites, one folder per person.
 
-Empty for now.
+Empty: no design has been approved yet.

@@ -1,47 +1,43 @@
 # Character system
 
-## Body, trait, clothes
+## Who lives here
 
-These are three separate things, and the game design depends on that:
+People whose appearance reflects their interests, hobbies, occupations and lifestyles, and
+who all belong to the same small coastal world:
 
-- **Body**: skin, hair, facial hair and one of four builds (lean, curvy, strong,
-  round). Any build and hair can go with any character. Never tie them to gender.
-- **Trait**: the sea-creature part. It is flesh, so it never comes off, and it
-  must still read with the clothes off.
-- **Clothes**: belong to that character and are upgraded, not swapped for random
-  finds. There are five slots (hat, top, bottom, feet, item). Each comes off alone,
-  so it can be handed to an NPC for mending or left dry on the dock for a swim.
+| Folder | Person |
+|---|---|
+| `00-base-human` | The shared body |
+| `01-pirate` | Pirate |
+| `02-surfer` | Surfer |
+| `03-marine-researcher` | Marine scientist or researcher |
+| `04-hippie` | Hippie |
+| `05-animal-lover` | Animal lover |
+| `06-fisherperson` | Fisherperson |
+| `07-forager` | Mushroom and general forager |
+| `08-tradesperson` | Tradesperson |
+| `09-seasonal-resident` | Seasonal resident or summer vacationer |
 
-With everything off, a character wears a plain grey base layer (shorts, or shorts
-and a top). Players call this "naked", but always draw the base layer and no
-anatomy. It is a public game, and children may play it.
+## How identity is shown
 
-## The nine
+Mainly through silhouette, posture, clothing, hair, equipment, colour, materials and
+weathering. Faces come last.
 
-| id | Creature | Shape idea |
-|---|---|---|
-| `pirate` | Giant Pacific octopus | tentacle arm, eye patch, gold tooth, boat hook |
-| `surfer` | Spiny dogfish | dorsal fin, tall board |
-| `researcher` | Lanternfish | glowing lure, beanie, wool sweater, oversized shiny gumboots |
-| `hippie` | Opalescent nudibranch | two horns, shoulder frills |
-| `animal` | Sea otter | round ears, tail, rescue dog |
-| `fisher` | Dungeness crab | big claw, long rod |
-| `forager` | Lewis's moon snail | shell overgrown with mushrooms, drifting spores, feelers |
-| `trades` | Gumboot chiton | armour-plated arms, hard hat |
-| `summer` | Emperor angelfish | fin ears, neon stripes |
+Subtle influences from sea creatures, kelp, shells, crabs, salmon, mushrooms, moss and
+other coastal organisms may come in eventually. They should emerge naturally through shape,
+colour and construction. Avoid gimmicky, literal creature costumes.
 
-Each has a folder in `characters/` with notes and a rendered sheet.
+## Customization the owner has asked for
 
-For a new local, choose a species that really lives in or near Barkley Sound and
-whose nature fits the job. Don't reuse a creature from the table.
+- Skin colour, a few hair choices, physique choices and clothing choices.
+- Clothes belong to the character and are upgraded. There is no random wearable loot.
+- Clothes can come off, to hand to an NPC for mending or to keep dry while swimming, so
+  everyone has a base body underneath.
 
-## Clothing levels
+Assumption, not confirmed: the base body wears a plain undergarment with no anatomy drawn,
+because children may play.
 
-- **Level 1, making do**: faded, patched, ill-fitting, sometimes missing a piece.
-- **Level 2, working**: a complete, practical outfit. This is the default look.
-- **Level 3, known for it**: adds a new outer shape (long coat, cloak, wide hat),
-  trim and a better item. It should differ from level 2 in silhouette, not just in
-  colour, because players see it from a distance.
+## Not decided yet
 
-Each character has three colourways of two colours each. Clothes should mostly use
-those two, plus neutrals such as leather, brass, steel and bone.
+Proportions, sprite size, number of builds and hair choices, clothing slots, number of
+upgrade levels, and how strongly the coastal influences show.

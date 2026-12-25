@@ -5,10 +5,9 @@
 //   node contact-sheet.cjs out.png --builds         all nine in every build
 //   node contact-sheet.cjs out.png --hair           every hair style, with and without a hat
 //   node contact-sheet.cjs out.png --only pirate    one character, larger
-//   node contact-sheet.cjs --export                 refresh every sheet.png, the palette list and
-//                                                   the drawing guide in art-direction/
+//   node contact-sheet.cjs --export                 refresh every sheet.png, and the palette list
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
-require(path.resolve(__dirname, "../../../../art-direction/characters/charkit.js"));
+require(path.resolve(__dirname, "charkit.js"));
 const K = globalThis.Charkit;
 
 const crc = (b) => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0); } return ~c >>> 0; };
@@ -46,7 +45,7 @@ else {
 render(rows, only ? 6 : 3, out);
 
 function exportAll() {
-  const root = path.resolve(__dirname, "../../../../art-direction"), chars = path.join(root, "characters"), off = K.SLOTS.slice();
+  const root = path.resolve(__dirname, ".."), chars = path.join(root, "characters"), off = K.SLOTS.slice();
   const dirs = { pirate: "01-pirate", surfer: "02-surfer", researcher: "03-marine-researcher", hippie: "04-hippie", animal: "05-animal-lover", fisher: "06-fisherperson", forager: "07-forager", trades: "08-tradesperson", summer: "09-seasonal-resident" };
   const bare = { trait: false };
   render(Object.keys(K.SKINS).map((skin) => Object.keys(K.BUILDS).map((build) => ["surfer", { ...K.defaults("surfer"), hair: "shaved", hairCol: "brown", beard: "none", build, skin, off }, bare])), 3, path.join(chars, "00-base-human/sheet.png"));
@@ -55,13 +54,8 @@ function exportAll() {
     const d = K.defaults(id), looks = [{ off }, { tier: 1 }, { tier: 2 }, { tier: 3 }];
     render([looks, ...Object.keys(K.CHARACTERS[id].dyes).slice(1).map((dye) => looks.map((l) => ({ ...l, dye })))].map((r) => r.map((l) => [id, { ...d, ...l }])), 4, path.join(chars, dirs[id], "sheet.png"));
   }
-  // Blank template: a base body over guide lines (head top, chin, waist, feet, centre).
-  render([[["surfer", { ...K.defaults("surfer"), hair: "shaved", beard: "none", off }, bare]]], 1, path.join(root, "templates/sprite-guide-64x80.png"), (put) => {
-    for (const y of [22, 36, 54, 75]) for (let x = 0; x < K.W; x++) put(x, y, [214, 90, 70]);
-    for (let y = 0; y < K.H; y++) { put(31, y, [70, 120, 200]); put(32, y, [70, 120, 200]); }
-  });
   const list = (o) => Object.entries(o).map(([k, v]) => `| ${k} | ${[].concat(v).map((c) => `\`${c}\``).join(" ")} |`).join("\n");
   const table = (t, o) => `## ${t}\n\n| Name | Base colour |\n|---|---|\n${list(o)}\n`;
-  fs.writeFileSync(path.join(root, "palettes/PALETTES.md"), ["# Palettes\n\nGenerated from `characters/charkit.js` by `contact-sheet.cjs --export`. Change colours\nin the kit, not here. Each base colour becomes four tones (see `PIXEL_RULES.md`).\n",
+  fs.writeFileSync(path.join(root, "palettes/PALETTES.md"), ["# Palettes\n\n**Status: exploration 1, superseded.** No palette is approved for the new direction yet.\nGenerated from `characters/charkit.js` by `characters/contact-sheet.cjs --export`.\n",
     table("Skin", K.SKINS), table("Hair", K.HAIR_COLOURS), ...K.ORDER.map((id) => table(`${K.CHARACTERS[id].name} outfits`, K.CHARACTERS[id].dyes))].join("\n"));
 }

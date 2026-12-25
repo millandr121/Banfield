@@ -1,7 +1,7 @@
 # Palettes
 
-Generated from `characters/charkit.js` by `contact-sheet.cjs --export`. Change colours
-in the kit, not here. Each base colour becomes four tones (see `PIXEL_RULES.md`).
+**Status: exploration 1, superseded.** No palette is approved for the new direction yet.
+Generated from `characters/charkit.js` by `characters/contact-sheet.cjs --export`.
 
 ## Skin
 

@@ -1,14 +1,11 @@
 # Summer person
 
-- **Kit id:** `summer`
-- **Status:** mock-up, waiting for the owner's approval
-- **Creature:** Emperor angelfish
-- **Trait:** Fin ears and neon blue and yellow stripes.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-Here only for the summer. The one tropical fish and the one neon palette, so they stand out.
+Asked for: someone who only lives here seasonally, so they stand out.
 
-Owner's words: "who just live here seasonally so they stand out"
+## Exploration 1 (superseded)
 
-![Undressed, then levels 1 to 3, in each colourway](sheet.png)
+Kept for history. Too detailed and too literal for the current direction.
 
-Left to right: undressed, level 1, level 2, level 3. Each row is a colourway.
+![Exploration 1](sheet.png)

@@ -1,14 +1,11 @@
 # Fisherperson
 
-- **Kit id:** `fisher`
-- **Status:** mock-up, waiting for the owner's approval
-- **Creature:** Dungeness crab
-- **Trait:** A crab claw for one hand and shell on that shoulder.
+**Status:** no design approved. No concept exists yet in the minimal pixel art direction.
 
-Bib, oilskins and a long rod. The gap in the claw must stay open.
+Liked: "i like the fishman with a crab arm". How literal it should be is open.
 
-Owner's words: "i like the fishman with a crab arm"
+## Exploration 1 (superseded)
 
-![Undressed, then levels 1 to 3, in each colourway](sheet.png)
+Kept for history. Too detailed and too literal for the current direction.
 
-Left to right: undressed, level 1, level 2, level 3. Each row is a colourway.
+![Exploration 1](sheet.png)

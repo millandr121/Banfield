@@ -1,17 +1,31 @@
-# [Name]
+# [Person]
 
-- **Kit id:**
-- **Status:** idea / mock-up / approved / in game
-- **Creature:** (lives in or near Barkley Sound, and nobody else has it)
-- **Trait:** (what is on the body, and stays when undressed)
-- **Shape idea:** (the one thing you can tell from a solid shadow)
+- **Status:** exploratory concept / approved design / production-ready
+- **The one problem this round solves:**
 
-**Who they are:** (one or two sentences: a real person first)
+**Who they are:** (one or two sentences about a real person who lives here)
 
-| Level | Name | Hat | Top | Bottoms | Shoes | Item |
-|---|---|---|---|---|---|---|
-| 1, making do | | | | | | |
-| 2, working | | | | | | |
-| 3, known for it | | | | | | |
+**Silhouette:** (what you can tell from a solid black shape at gameplay size)
 
-**Colourways:** three, with two colours each
+**Posture:**
+
+**Clothing, materials and weathering:**
+
+**Equipment:**
+
+**Coastal influence, if any:** (how it shows in shape, colour or construction)
+
+## Options
+
+| | What makes it different | Cost or risk |
+|---|---|---|
+| A | | |
+| B | | |
+| C | | |
+| D | | |
+
+## Feedback
+
+- **Liked:**
+- **Rejected:**
+- **Approved, in the owner's words:**
