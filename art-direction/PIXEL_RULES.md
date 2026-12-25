@@ -6,6 +6,7 @@
 - Small characters with minimal detail. Not 64 to 128 pixels tall.
 - Silhouette, posture and clothing shape come before facial detail. No large eyes.
 - People are 40 pixels tall (working height, 2026-12-25). Don't shrink or re-proportion them.
+- The base human is drawn on a 32 x 48 canvas, with no outline and light from the upper left.
 - No visible mouth on the base human. Don't add facial detail because there is room.
 - Restrained palettes.
 - No painterly rendering, noise or needless detail.
@@ -13,7 +14,7 @@
 
 ## Not decided yet
 
-Canvas size, number of facings, frame counts, palette size, shading and outline style.
+Frame counts, the world's palette, and the final set of facings.
 Each is a choice for the owner. The values used in exploration 1 (64x80 canvas, 54-pixel
 body, four tones, dark outline) are superseded: don't carry them over by default.
 

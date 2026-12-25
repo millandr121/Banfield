@@ -36,6 +36,9 @@ colour and construction. Avoid gimmicky, literal creature costumes.
 - Clothes can come off, to hand to an NPC for mending or to keep dry while swimming, so
   everyone has a base body underneath.
 
+**The approved base human is the foundation for everyone:**
+`references/approved/base-human/`. Build on it; don't redraw it.
+
 The principle is one recognisable human with interchangeable features, not separate drawings
 of slightly different people.
 

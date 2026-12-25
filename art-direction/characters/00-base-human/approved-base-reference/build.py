@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROPOSED base reference, not approved. One person, four facial-hair options.
+"""APPROVED base reference (2026-12-25). One person, four facial-hair options.
 
 The person is round 3's treatment A, pixel for pixel. Facial hair is a separate
 transparent layer placed on top, so the person underneath can't change.
@@ -72,7 +72,7 @@ BASE = r3.person(r3.HEAD_A, r3.BODY_A, 40, 8)
 
 
 def sheet(L, F):
-    im, d = r3.page(1590, "Base human: proposed reference", "PROPOSED, NOT APPROVED. One person, 40 pixels tall on a 32 x 48 canvas. Only the facial-hair layer changes.")
+    im, d = r3.page(1590, "Base human: approved reference", "APPROVED 2026-12-25. One person, 40 pixels tall on a 32 x 48 canvas. Only the facial-hair layer changes.")
     for i, (k, s) in enumerate(F.items()):
         x = 36 + i * 396
         d.text((x, 110), k, INK, font(24, True))
@@ -113,8 +113,8 @@ if __name__ == "__main__":
         inside = L[k].getchannel("A").tobytes()
         assert all(inside[i] for i in changed)
         assert r3.body(s).height == 40
-        s.save(HERE / f"base-human-{slug}-PROPOSED.png")
+        s.save(HERE / f"base-human-{slug}-APPROVED.png")
         if changed:
-            L[k].save(HERE / f"layer-{slug}-PROPOSED.png")
+            L[k].save(HERE / f"layer-{slug}-APPROVED.png")
         print(k, r3.body(s).size, "pixels changed:", len(changed))
-    sheet(L, F).save(HERE / "base-reference-PROPOSED.png")
+    sheet(L, F).save(HERE / "base-reference-APPROVED.png")
