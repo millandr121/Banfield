@@ -6,9 +6,10 @@ Copy `templates/DECISION.md` for a new entry.
 ## Current phase
 
 **Phase 1: base human.** Round 1 is closed: the owner chose D as the direction to develop.
-Round 2 compares four artistic treatments of D and is exploratory:
-`characters/00-base-human/round-2-exploratory/`. Occupations, hair customization and
-clothing progression don't start until the owner approves a base human.
+Round 2 is closed: the owner liked both C and D, with C as the main visual foundation.
+Round 3 combines them and is exploratory: `characters/00-base-human/round-3-exploratory/`.
+Occupations, hair customization and clothing progression don't start until the owner
+approves a base human.
 
 ## Approved
 
@@ -51,6 +52,16 @@ From base human round 1, option D:
 - "Minimal does not mean generic, featureless or crude": silhouette, clothing, posture and
   colour still have to communicate identity.
 
+From base human round 2 (neither is finally approved):
+
+- C is "the primary visual foundation": its silhouette, atmosphere, restrained construction
+  and overall pixel-art treatment.
+- From D: subtle facial contours, mature human appearance, natural anatomy, and subtle
+  clothing contours where useful. "Do not automatically borrow all of D's additional detail."
+- People must stay recognisable as individuals at gameplay size. "I would rather retain 40
+  occupied pixels and have recognizable characters than force 32 pixels and lose their
+  humanity."
+
 ## Rejected
 
 Don't bring these back.
@@ -69,6 +80,12 @@ Don't bring these back.
 - Base human round 1, C: "too lanky and visually outlined"
 - Lowering the sprite height just because fewer pixels are easier to animate. Find the
   smallest size that keeps D's natural, mature quality, and show the trade-off.
+- Beards that read as a ski mask, a black rectangle, a shadow or a dark blob. Seen in round
+  2's height test in the smallest sprites. The owner called them 36 and 32 pixels, but the
+  sheet's "Figure 11 x 32" and "Figure 10 x 28" labels were confusing, so they were probably
+  the 32 and 28 pixel sprites.
+- Making features visible by exaggerating them, enlarging eyes, adding a heavy outline or
+  simply darkening the beard
 - Repeated rounds of abstract mannequins with tiny anatomical differences
 
 ## Open
