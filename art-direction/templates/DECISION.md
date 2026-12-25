@@ -1,0 +1,1 @@
+- **YYYY-MM-DD: [What was decided, in one sentence].** [Why, and what it replaces.]

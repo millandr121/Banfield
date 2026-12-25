@@ -577,12 +577,13 @@
   function defaults(id) { const c = CHARACTERS[id]; return { ...c.look, tier: 2, dye: Object.keys(c.dyes)[0], base: "band", off: [] }; }
   // look: see defaults(). opts.frame 1 is the breathing frame, opts.blink closes
   // the eyes, opts.outline false leaves off the dark line around the figure.
+  // opts.trait false leaves off the sea-creature part, for the plain human base.
   function draw(id, look, opts = {}) {
     const c = CHARACTERS[id], t = look.tier, d = c.dyes[look.dye] || Object.values(c.dyes)[0];
     const L = { ...look, skin: SKINS[look.skin], hairCol: HAIR_COLOURS[look.hairCol] }, g = painter(look.build);
     g.L = L;
     const on = (s) => !(look.off || []).includes(s), hat = on("hat") && !(c.noHat || []).includes(t);
-    const run = (n, ...a) => c[n] && c[n](g, ...a), wear = (s, n = s) => on(s) && run(n, t, d);
+    const run = (n, ...a) => c[n] && !(opts.trait === false && /^(trait|air)/.test(n)) && c[n](g, ...a), wear = (s, n = s) => on(s) && run(n, t, d);
     const cover = hat && c.hatY && !(c.hatKeepsHair || []).includes(t) ? c.hatY : 0;
     wear("item", "itemBack");
     run("traitBack"); hairBack(g, L);
