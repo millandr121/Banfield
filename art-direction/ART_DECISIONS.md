@@ -5,9 +5,10 @@ Copy `templates/DECISION.md` for a new entry.
 
 ## Current phase
 
-**Phase 1: base human.** Round 1 (options A to D) is exploratory and waiting for the
-owner's feedback: `characters/00-base-human/round-1-exploratory/`. Hair customization,
-clothing progression and occupations don't start until the owner approves a base human.
+**Phase 1: base human.** Round 1 is closed: the owner chose D as the direction to develop.
+Round 2 compares four artistic treatments of D and is exploratory:
+`characters/00-base-human/round-2-exploratory/`. Occupations, hair customization and
+clothing progression don't start until the owner approves a base human.
 
 ## Approved
 
@@ -25,6 +26,10 @@ clothing progression and occupations don't start until the owner approves a base
 - **2026-12-25: Art lives in `art-direction/` and `assets/`**, in the owner's folder
   structure. Game code stays in `client/`, `server/` and `shared/`.
 
+- **2026-12-25: Base human round 1, option D is the anatomical foundation.** "D is the clear
+  winner from round 1... Keep D as the anatomical foundation." Chosen as a direction, not as
+  a finished design. Sprite: `characters/00-base-human/round-1-exploratory/`.
+
 No character, palette, environment or sprite size has been approved.
 
 ## Liked by the owner
@@ -37,6 +42,14 @@ Preserve the idea, in the new style and at the new level of detail.
 - A forager with spores and mushrooms growing on them
 - A researcher with big gumboots, a beanie and perhaps a wool sweater
 - Seasonal people who stand out from the locals
+
+From base human round 1, option D:
+
+- Natural human proportions, grounded posture, mature appearance, recognisable human
+  silhouette, and some weight and presence. "Do not simplify D so aggressively that we lose
+  these qualities."
+- "Minimal does not mean generic, featureless or crude": silhouette, clothing, posture and
+  colour still have to communicate identity.
 
 ## Rejected
 
@@ -51,6 +64,12 @@ Don't bring these back.
 - Anime characters, and large expressive cartoon eyes
 - Inconsistent pixel sizes
 - Gimmicky, literal creature costumes
+- Base human round 1, A: "too anonymous"
+- Base human round 1, B: "too cartoonish"
+- Base human round 1, C: "too lanky and visually outlined"
+- Lowering the sprite height just because fewer pixels are easier to animate. Find the
+  smallest size that keeps D's natural, mature quality, and show the trade-off.
+- Repeated rounds of abstract mannequins with tiny anatomical differences
 
 ## Open
 
