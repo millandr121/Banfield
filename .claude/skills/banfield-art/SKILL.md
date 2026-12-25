@@ -22,6 +22,24 @@ They are front view only and are not in the game yet. Don't wire them into
 - `scripts/contact-sheet.cjs` (in this skill) renders the kit to a PNG. It needs
   only node.
 
+## The owner's references
+
+The owner named these as good references. Borrow the principles, never the assets.
+These notes come from general knowledge of the games, not from a fresh study of
+screenshots, so ask the owner what they like about each when it matters.
+
+- **Kingdom: New Lands**: layered backdrops that slide at different speeds, water
+  that mirrors the shore, and a mood that shifts with the time of day.
+- **The Last Night**: pixel characters in a deep scene with strong light. Dark
+  foregrounds, haze between layers, and lamps that pick out edges.
+- **Thimbleweed Park**: big readable heads, clear personalities, ordinary people
+  who are slightly strange, rich backgrounds.
+
+In practice: draw characters in neutral light, then let the scene light them. The
+preview in `index.html` shows how (`MOODS`, `light`, the reflection loop, the warm
+edge facing the lamp). Light falls off in flat steps so that it stays pixel art.
+Whether characters keep the dark outline is undecided; the page has a switch.
+
 ## Rules that hold the style together
 
 1. **One grid.** A character sprite is 64x80 with feet on row 75, about 3.5 heads
@@ -60,15 +78,19 @@ anatomy. It is a public game, and children may play it.
 
 | id | Creature | Shape idea |
 |---|---|---|
-| `pirate` | Giant Pacific octopus | tentacle arm, cutlass |
+| `pirate` | Giant Pacific octopus | tentacle arm, eye patch, gold tooth, boat hook |
 | `surfer` | Spiny dogfish | dorsal fin, tall board |
-| `researcher` | Lanternfish | glowing lure, light spots |
+| `researcher` | Lanternfish | glowing lure, beanie, wool sweater, oversized shiny gumboots |
 | `hippie` | Opalescent nudibranch | two horns, shoulder frills |
 | `animal` | Sea otter | round ears, tail, rescue dog |
 | `fisher` | Dungeness crab | big claw, long rod |
-| `forager` | Lewis's moon snail | spiral shell on the back, feelers |
+| `forager` | Lewis's moon snail | shell overgrown with mushrooms, drifting spores, feelers |
 | `trades` | Gumboot chiton | armour-plated arms, hard hat |
 | `summer` | Emperor angelfish | fin ears, neon stripes |
+
+Notes from the owner: the crab arm is a keeper. The pirate is a straggly, weathered
+beachcomber, not a costume pirate, so no gold trim, plumes or skull motifs. More
+generally, aim for a real person from the coast with one strange thing about them.
 
 For a new local, choose a species that really lives in or near Barkley Sound and
 whose nature fits the job. Don't reuse a creature from the table.
@@ -89,7 +111,7 @@ those two, plus neutrals such as leather, brass, steel and bone.
 1. Copy the closest entry in `CHARACTERS` and set `name`, `creature`, `trait`,
    `tiers`, `dyes` and `look`.
 2. Draw the trait with the hooks `traitBack`, `traitLegs`, `traitSkin`, `traitArm`,
-   `traitOver` and `traitHead`. `draw()` shows the order they run in.
+   `traitOver` and `traitHead`, plus `air` for loose particles such as spores. `draw()` shows the order they run in.
 3. Draw clothes with the body-fitted helpers: `torso`, `legs`, `arms`, `open` for
    jackets, `boots`, `belt`. They follow the build, so one garment fits everyone.
    Fixed x positions only suit things near the centre line.

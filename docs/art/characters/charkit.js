@@ -22,9 +22,9 @@
 
   // ---------- choices ----------
   const SKINS = { porcelain: "#f3cfb4", sand: "#dfa67c", honey: "#c58552", umber: "#96592f", walnut: "#784729", ebony: "#573226" };
-  const HAIR_COLOURS = { black: "#2b2530", brown: "#5e3a26", auburn: "#94432a", blond: "#d2a650", silver: "#a9b0b5", kelp: "#5d7a35", teal: "#2f8f92", coral: "#e0664f" };
-  const HAIRS = ["crop", "long", "curly", "bun", "locs", "shaved"];
-  const BEARDS = ["none", "moustache", "full"];
+  const HAIR_COLOURS = { black: "#2b2530", brown: "#5e3a26", auburn: "#94432a", blond: "#d2a650", silver: "#a9b0b5", driftwood: "#8c7b69", kelp: "#5d7a35", teal: "#2f8f92", coral: "#e0664f" };
+  const HAIRS = ["crop", "long", "curly", "bun", "locs", "straggly", "shaved"];
+  const BEARDS = ["none", "moustache", "scruff", "full"];
   // torso: half-width at given rows. leg: width of one leg. arm: arm width.
   const BUILDS = {
     lean: { torso: { 38: 5, 40: 6, 45: 6, 49: 5, 54: 6 }, leg: { 54: 6, 60: 5, 72: 4 }, arm: 3 },
@@ -150,6 +150,11 @@
   function beard(g, L) {
     const h = ramp(L.hairCol);
     if (L.beard === "moustache") { for (let x = -3; x < 3; x++) g.dot(x, 33, h[x > 0 ? 1 : 2]); g.dot(-4, 34, h[2]); g.dot(3, 34, h[1]); }
+    if (L.beard === "scruff") {
+      const sk = ramp(L.skin), d = mix(sk[1], h[1], 0.6);
+      for (let y = 32; y < 37; y++) for (let x = -6; x < 6; x++) if (g.get(x, y) && (y > 34 || x < -3 || x > 2 || y === 33) && (x * 3 + y * 5 + 60) % 4) g.dot(x, y, (x + y) % 3 ? h[x > 1 ? 1 : 2] : d);
+      for (const [x, n] of [[-4, 2], [-2, 4], [-1, 3], [1, 4], [3, 2]]) for (let k = 0; k < n; k++) g.dot(x, 36 + k, h[k % 2 ? 1 : 2]);
+    }
     if (L.beard === "full") {
       g.paint([[31, -7, -7], [32, -7, -6], [33, -7, -3], [34, -7, -4], [35, -6, 5], [36, -6, 5], [37, -5, 4], [38, -4, 3], [39, -2, 1]], h, { line: false });
       g.paint([[31, 6, 6], [32, 5, 6], [33, -3, 6], [34, 3, 6]], h[1] && ((x) => [0, h[1], h[x > 2 ? 1 : 2], h[2]]), { line: false });
@@ -160,6 +165,7 @@
     if (L.hair === "long") g.paint(g.rows(24, 47, (y) => { const w = y < 30 ? 9 : y < 42 ? 10 : 10 - (y - 41); return [-w, w - 1]; }), dk);
     if (L.hair === "locs") g.paint(g.rows(24, 46, (y) => { const w = y < 28 ? 9 : 10; return [-w, w - 1]; }), (x, y) => ((x + 40) % 3 === 0 ? [h[0], h[0], h[0], h[0]] : y > 43 && (x + 40) % 2 ? null : [h[0], h[1], h[1], h[2]]), { flat: false });
     if (L.hair === "curly") g.ell(-0.5, 28, 11, 9, dk);
+    if (L.hair === "straggly") for (const [x, n] of [[-9, 40], [-8, 44], [-7, 38], [-6, 42], [5, 41], [6, 37], [7, 45], [8, 39]]) for (let y = 25; y < n; y++) g.dot(x + (y > 34 ? (x > 0 ? 1 : -1) : 0), y, h[(x + y) % 4 ? 1 : 0]);
   }
   function hairFront(g, L, minY) {
     const h = ramp(L.hairCol), o = { minY }, sk = ramp(L.skin);
@@ -174,6 +180,11 @@
     if (L.hair === "long") {
       g.paint([...cap, [25, -8, -1], [26, -8, -3]], h, o); g.paint([[25, 1, 7], [26, 3, 7]], [h[0], h[1], h[2], h[2]], { ...o, line: false });
       g.paint(g.rows(27, 43, (y) => [y > 40 ? -9 : -10, y < 34 ? -8 : -7]), h); g.paint(g.rows(27, 43, (y) => [y < 34 ? 7 : 6, y > 40 ? 8 : 9]), [h[0], h[1], h[1], h[2]]); shine();
+    }
+    if (L.hair === "straggly") {
+      g.paint([...cap, [25, -8, 7]], (x) => ((x + 40) % 4 === 1 ? [h[0], h[1], h[1], h[2]] : h), o);
+      for (const [x, y0, y1] of [[-9, 25, 36], [-8, 26, 41], [-7, 26, 33], [-5, 26, 28], [-2, 26, 27], [3, 26, 28], [6, 26, 34], [7, 26, 39], [8, 25, 35]]) for (let y = y0; y <= y1; y++) if (!minY || y >= minY) g.dot(x, y, h[y % 5 === 0 ? 1 : x > 0 ? 1 : (y % 3 ? 2 : 3)]);
+      if (!minY) for (const [x, y] of [[-6, 19], [2, 18], [3, 19], [-9, 23], [8, 22]]) g.dot(x, y, h[2]);
     }
     if (L.hair === "curly") {
       for (const [x, y, r] of [[7, 26, 3], [9, 30, 2], [4, 21, 4], [-9, 26, 3], [-10, 30, 2], [-6, 21, 4], [-1, 19, 4]]) if (!minY || y > minY) g.ell(x, y, r, r - 0.5, h, o);
@@ -202,15 +213,19 @@
   const pole = (g, x, y0, y1, c) => { const r = ramp(c); for (let y = y0; y <= y1; y++) { g.dot(x, y, r[3]); g.dot(x + 1, y, r[1]); } };
   const boots = (g, y, c, cuff) => { g.legs(y, 72, c, 1); g.feet(73, c, 1, { foot: true }); if (cuff) g.legs(y, y + 1, cuff, 2); };
 
+  const shroom = (g, x, y, c, big) => {
+    g.box(x, y - 2, x + 1, y, BONE); const r = ramp(c);
+    if (big) { g.paint([[y - 6, x - 1, x + 2], [y - 5, x - 2, x + 3], [y - 4, x - 3, x + 4], [y - 3, x - 3, x + 4]], c); g.dot(x - 1, y - 5, "#fff3dc"); g.dot(x + 2, y - 4, "#fff3dc"); } else { g.paint([[y - 4, x, x + 1], [y - 3, x - 1, x + 2]], c); g.dot(x, y - 4, r[3]); }
+  };
+
   // ---------- the nine ----------
   // Each has: trait (body, never comes off), and clothes by slot for tier 1-3.
   const CHARACTERS = {
     pirate: {
       name: "Pirate", creature: "Giant Pacific octopus", trait: "One arm is a tentacle, suckers and all",
-      tiers: ["Shipwrecked", "Deckhand", "Captain"],
-      dyes: { oxblood: ["#8c2a34", "#d8c9a4"], tar: ["#2c4a68", "#d6d3c4"], kelp: ["#59692f", "#e2cf98"] },
-      look: { skin: "honey", hair: "locs", hairCol: "black", beard: "full", build: "strong" },
-      limb: "tentacle",
+      tiers: ["Washed up", "Beach scavenger", "Old salt"],
+      dyes: { rust: ["#7d4236", "#b9a98a"], tar: ["#3c5165", "#b5b3a4"], kelp: ["#5b6138", "#bfae80"] },
+      look: { skin: "honey", hair: "straggly", hairCol: "driftwood", beard: "scruff", build: "lean" },
       traitArm(g) {
         const c = ramp("#b5453c"), [a] = g.armSpan(1, 47), w = g.B.arm + 1;
         const wob = [0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, -1, -1, 0, 1, 3];
@@ -219,44 +234,44 @@
         for (let i = 1; i < 16; i += 3) { g.dot(a + wob[i], 47 + i, "#f6cdb0"); g.dot(a + wob[i], 48 + i, "#e09a84"); }
       },
       traitSkin(g) { for (const [x, y] of [[-6, 40], [-4, 42], [-6, 43]]) g.dot(x, y, "#c65a4c"); },
+      // The patch and gold tooth are part of the face: they stay on.
+      traitHead(g) {
+        const k = "#241d28", sk = ramp(g.L.skin);
+        for (const [x, y] of [[-7, 26], [-6, 26], [-5, 27], [-4, 27], [-3, 28], [-2, 28], [6, 32], [7, 32]]) g.dot(x, y, k);
+        g.paint([[28, 2, 5], [29, 2, 6], [30, 2, 6], [31, 2, 5], [32, 3, 4]], k, { line: false }); g.dot(3, 29, "#4c4150");
+        g.dot(-6, 32, sk[1]); g.dot(-4, 32, sk[1]); g.dot(-3, 33, sk[1]);
+        for (const x of [-2, -1, 0, 1]) g.dot(x, 34, "#4a2226"); g.dot(0, 34, "#ffd34d"); g.dot(-1, 34, "#efe6d2");
+      },
       item(g, t) {
-        const [x] = g.hand(-1), s = ramp(t > 1 ? "#c3ced3" : "#8d8f86");
-        const n = t === 1 ? 14 : 24;
-        for (let i = 0; i < n; i++) { const b = x - 2 - Math.round((i / 10) ** 2 * 1.1); g.dot(b, 53 - i, s[3]); g.dot(b + 1, 53 - i, s[2]); if (i < n - 3) g.dot(b + 2, 53 - i, s[1]); }
-        g.box(x - 4, 53, x + 2, 54, t > 2 ? BRASS : LEATHER); pole(g, x, 55, 60, LEATHER);
+        const [x] = g.hand();
+        if (t === 1) { for (let y = 40; y < 74; y++) { const b = x + (y % 13 < 4 ? 1 : 0); g.dot(b, y, "#a8957a"); g.dot(b + 1, y, "#75634f"); } g.dot(x - 1, 46, "#a8957a"); g.dot(x - 2, 45, "#a8957a"); return; }
+        pole(g, x, t === 2 ? 26 : 18, 74, "#866a4c"); const y = t === 2 ? 26 : 18, m = ramp(t === 2 ? "#93654a" : STEEL);
+        for (const [i, j] of [[0, -1], [0, -2], [0, -3], [0, -4], [-1, 1], [-2, 1], [-3, 0], [-4, -1], [-4, -2]]) { g.dot(x + i, y + j, m[3]); g.dot(x + i + 1, y + j, m[1]); }
+        if (t === 3) { g.box(x - 1, 30, x + 2, 32, "#c9b78e"); g.dot(x - 1, 33, "#c9b78e"); g.dot(x - 2, 35, "#c9b78e"); g.dot(x - 1, 34, "#c9b78e"); }
       },
-      bottom(g, t, [a]) {
-        const c = t === 1 ? "#7b6a52" : "#4a3b38";
-        g.legs(54, t === 1 ? 65 : 68, t === 1 ? ragged(c, 65) : c, 1); if (t === 1) patch(g, -5, 60, "#a3906c");
+      bottom(g, t) {
+        const c = t === 3 ? "#4b4742" : "#746a58"; g.legs(54, t === 1 ? 64 : 70, t < 3 ? ragged(c, t === 1 ? 63 : 70) : c, 1);
+        patch(g, -5, 60, "#94866a"); if (t < 3) patch(g, 3, 57, "#5a6a70");
       },
-      feet(g, t) { if (t > 1) boots(g, 64, t > 2 ? "#33272a" : LEATHER, t > 2 ? "#6b4a3a" : null); if (t === 3) g.box(-5, 73, -4, 74, BRASS, { flat: true, line: false }); if (t === 1) g.legs(70, 71, "#cbb98f", 1); },
+      feet(g, t) { if (t === 1) return; boots(g, t === 2 ? 69 : 65, t === 2 ? "#6a533e" : "#43352e", null); if (t === 2) g.legs(70, 70, "#c9b78e", 1, { line: false }); if (t === 3) g.legs(65, 66, "#6a533e", 2); },
       top(g, t, [a, b]) {
-        const st = (x, y) => (y % 4 < 2 ? BONE : a);
-        g.torso(39, 54, t === 1 ? (x, y) => (y >= 54 && (x + 40) % 3 === 0 ? null : st(x, y)) : t === 2 ? st : BONE, 1); vNeck(g, 4);
-        if (t === 2) { open(g, 39, 53, "#5a4334", 4, 1); }
-        if (t > 1) { g.torso(51, 53, t === 2 ? a : b, 1); g.box(3, 53, 5, 59, t === 2 ? a : b); }
-        if (t === 3) {
-          open(g, 39, 65, a, 4);
-          for (let y = 41; y < 65; y++) { g.dot(-6, y, BRASS); g.dot(5, y, "#b07f2e"); }
-          for (const y of [43, 47, 51]) { g.dot(-8, y, "#ffe39a"); g.dot(7, y, "#ffe39a"); }
-        }
+        const st = (x, y) => (y % 5 < 2 ? a : b);
+        g.torso(39, 55, (x, y) => (y > 53 && (x * 5 + y + 60) % 4 === 0 ? null : t === 1 && ((x === 3 && y > 45 && y < 49) || (x === -4 && y === 51)) ? null : st(x, y)), 1); vNeck(g, 3);
+        if (t === 1) return;
+        const coat = t === 2 ? "#5d5a52" : a, y1 = t === 2 ? 57 : 67;
+        open(g, 39, y1, (x, y) => (y > y1 - 2 && (x + 40) % 3 === 0 ? null : y > y1 - 5 && (x * 3 + y * 5) % 7 === 0 ? "#a89c88" : coat), 3, t === 3 ? 2 : 1);
+        g.torso(52, 53, "#c9b78e", t === 3 ? 2 : 1); g.box(2, 53, 3, 58, "#c9b78e"); patch(g, -7, 47, t === 2 ? "#8a6a4a" : "#8f8570"); if (t === 3) { g.paint([[37, -7, -3], [38, -8, -3], [39, -8, -4]], coat); g.paint([[37, 2, 6], [38, 2, 7], [39, 3, 7]], coat); patch(g, 5, 59, "#5a6a70"); }
       },
-      sleeves(g, t, [a]) {
-        const st = (x, y) => (y % 4 < 2 ? BONE : a);
-        if (t < 3) { g.arm(-1, 39, 49, st, 1); g.arm(1, 39, 46, st, 1); return; }
-        g.arms(39, 46, a, 1); g.arm(-1, 47, 52, a, 1); g.arm(-1, 51, 53, BRASS, 2); g.arm(1, 45, 47, BRASS, 2);
-        g.arms(39, 40, BRASS, 2);
+      sleeves(g, t, [a, b]) {
+        const st = (x, y) => (y % 5 < 2 ? a : b), c = t === 1 ? st : t === 2 ? "#5d5a52" : a;
+        g.arm(-1, 39, t === 1 ? 46 : 53, c, t === 3 ? 2 : 1); g.arm(1, 39, 46, (x, y) => (y > 45 && x % 2 ? null : typeof c === "function" ? c(x, y) : c), t === 3 ? 2 : 1);
       },
-      hat(g, t, [a, b]) {
-        if (t < 3) { g.paint([[20, -5, 4], [21, -7, 6], [22, -8, 7], [23, -8, 7], [24, -8, 7], [25, -8, 7]], a); for (const [x, y] of [[-5, 22], [-1, 23], [3, 22], [5, 24], [-3, 24]]) g.dot(x, y, BONE); g.paint([[25, 7, 10], [26, 8, 11], [27, 9, 11], [28, 10, 11]], a); return; }
-        const c = "#2f2833";
-        g.paint([[15, -5, 4], [16, -7, 6], [17, -7, 6], [18, -8, 7], [19, -8, 7], [20, -8, 7]], c);
-        g.paint([[19, -14, -12], [20, -14, -9], [21, -14, 13], [22, -13, 12], [23, -11, 10], [24, -8, 7]], c); g.paint([[19, 11, 13], [20, 8, 13]], c, { line: false });
-        for (let x = -13; x < 13; x++) g.dot(x, x < -8 || x > 7 ? 21 : 22, BRASS);
-        g.ell(-0.5, 18, 2, 1.6, BONE); g.dot(-1, 18, "#8d7a5c"); g.dot(0, 17, "#8d7a5c");
-        g.paint([[9, 10, 13], [10, 8, 13], [11, 7, 12], [12, 6, 11], [13, 6, 10], [14, 6, 9], [15, 6, 8], [16, 6, 7]], a);
+      hat(g, t, [a]) {
+        if (t === 1) { g.paint([[23, -8, 7], [24, -8, 7], [25, -8, 7]], a); g.paint([[25, 7, 9], [26, 8, 10], [27, 9, 10]], a); return; }
+        if (t === 2) { g.paint([[18, -5, 4], [19, -7, 6], [20, -8, 7], [21, -8, 7], [22, -8, 7]], a); g.box(-9, 23, 8, 25, a); patch(g, 2, 20, "#94866a"); return; }
+        const c = "#57483b"; g.paint([[15, -4, 0], [16, -6, 4], [17, -7, 5], [18, -7, 6], [19, -7, 6], [20, -7, 6]], c); g.box(-8, 21, 7, 22, "#c9b78e"); g.paint([[22, -14, -10], [23, -14, 11], [24, -12, 13], [25, 8, 14], [26, 10, 13]], c); g.dot(-11, 24, [87, 72, 59]); patch(g, -4, 17, "#7d6a55");
       },
-      hatY: 25,
+      hatY: 25, hatKeepsHair: [1],
     },
     surfer: {
       name: "Surfer", creature: "Pacific spiny dogfish", trait: "Dorsal fin, forearm fins, rib gills",
@@ -312,18 +327,31 @@
         g.box(x - 6, 47, x + 1, 48, STEEL); g.box(x - 7, 49, x + 2, 61, ["#174a50", "#2b8e92", "#58c4c0", "#c5fff5"]); g.box(x - 7, 61, x + 2, 62, STEEL);
         for (const [i, j] of [[-4, 57], [-1, 53], [-5, 52]]) { g.dot(x + i, j, "#fff6c9"); g.dot(x + i, j + 1, "#f6b26b"); }
       },
-      bottom(g, t, [a, b]) { g.legs(54, 72, t === 1 ? "#5b6672" : t === 2 ? "#3a4a52" : a, 1); if (t === 2) { g.box(5, 59, 7, 62, "#2b373e"); } if (t === 3) g.legs(64, 65, "#eef6f2", 1, { line: false }); if (t === 1) patch(g, -5, 60, "#7f8b96"); },
-      feet(g, t, [a, b]) { boots(g, t === 1 ? 68 : 65, t === 3 ? "#27343a" : RUBBER, t === 1 ? null : b); },
-      top(g, t, [a, b]) {
-        if (t === 1) { g.torso(39, 55, b, 1); g.torso(54, 55, mix(hex(b), COOL, 0.25) && ramp(b)[1] && [ramp(b)[0], ramp(b)[1], ramp(b)[1], ramp(b)[2]], 1, { line: false }); g.box(-4, 49, 3, 52, b); g.dot(-2, 41, BONE); g.dot(-2, 42, BONE); g.dot(1, 41, BONE); g.dot(1, 42, BONE); g.dot(1, 43, BONE); g.paint([[37, -5, 4], [38, -5, 4]], b); return; }
-        if (t === 2) { g.torso(39, 54, "#dfe6e2", 1); collar(g, "#dfe6e2"); open(g, 39, 55, a, 2, 1); g.box(-6, 50, -4, 53, a); g.box(3, 50, 5, 53, a); g.box(3, 43, 5, 45, a); g.box(-6, 43, -5, 45, "#f6f4ea"); return; }
-        g.torso(38, 56, a, 2); g.paint([[36, -6, 5], [37, -7, 6], [38, -7, 6]], a); g.torso(46, 47, "#eef6f2", 2, { line: false }); for (let y = 38; y < 56; y++) g.dot(0, y, b);
-        g.box(-7, 41, -5, 43, b); belt(g, "#27343a", 54, STEEL); g.box(4, 53, 6, 57, "#27343a");
+      bottom(g, t) { g.legs(54, 66, t === 1 ? "#5b6672" : "#3a4a52", 1); if (t === 1) patch(g, 3, 58, "#7f8b96"); },
+      // Gumboots are the joke and the silhouette: too big and very shiny.
+      feet(g, t, [a, b]) {
+        const c = t === 1 ? "#5f7a4e" : a, y = t === 1 ? 65 : 62; g.legs(y, 72, c, 2); const w = g.legSpan(72, 2)[1] + 3, l = ramp(c)[3];
+        for (const s of [-1, 1]) { const f = (p, q) => (s > 0 ? [p, q] : [-1 - q, -1 - p]); g.paint([[71, ...f(0, w - 2)], [72, ...f(0, w - 1)], [73, ...f(0, w)], [74, ...f(0, w)]], c); g.paint([[75, ...f(0, w)]], "#3a3a3c", { flat: true, line: false }); }
+        g.legs(y, y + 1, t === 1 ? "#4a5f3e" : b, 3); for (const x of [-w + 1, 2]) { for (const [i, j] of [[0, y + 4], [0, y + 5], [0, y + 6], [1, y + 4], [0, 73], [1, 73]]) g.dot(x + i, j, "#ffffff"); g.dot(x + 2, 73, l); }
+        if (t === 1) g.box(3, 69, 5, 70, "#c9b27a", { line: false, flat: true });
       },
-      sleeves(g, t, [a, b]) { if (t === 1) g.arms(39, 52, b, 1); if (t === 2) g.arms(39, 46, "#dfe6e2", 1); if (t === 3) { g.arms(39, 47, a, 1); g.arms(44, 45, "#eef6f2", 1, { line: false }); } },
+      top(g, t, [a, b]) {
+        const wool = "#e9dfc8", d = ramp(wool)[1];
+        const knit = (x, y) => (y > 40 && y < 46 && t > 1 ? ((x + 40 + (y % 2 ? 0 : 2)) % 4 < 2 ? b : y === 43 ? a : wool) : wool);
+        g.torso(39, 56, knit, 2); g.torso(55, 56, (x) => ((x + 40) % 2 ? [d, d, d, wool] : wool), 2, { line: false }); g.paint([[36, -6, 5], [37, -6, 5], [38, -6, 5]], (x) => ((x + 40) % 2 ? [d, d, d, d] : wool));
+        for (let y = t > 1 ? 47 : 41; y < 54; y++) for (const x of [-5, 0, 4]) g.dot(x + [0, 1, 0, -1][y % 4], y, d);
+        if (t === 1) { patch(g, -5, 49, b); g.dot(4, 53, [90, 80, 80]); }
+        if (t === 3) { open(g, 38, 64, a, 5, 3); g.paint(g.rows(52, 53, (y) => [-g.torsoW(y) - 3, -6]), "#eef6f2", { line: false }); g.paint(g.rows(52, 53, (y) => [5, g.torsoW(y) + 2]), "#eef6f2", { line: false }); g.paint([[36, -8, -5], [37, -9, -5]], a); g.paint([[36, 4, 7], [37, 4, 8]], a); }
+      },
+      sleeves(g, t, [a]) { const w = "#e9dfc8"; if (t < 3) { g.arms(39, 52, w, 2); g.arms(51, 52, "#cfc2a6", 2, { line: false }); } else { g.arms(39, 49, a, 2); g.arms(50, 52, w, 1); g.arms(46, 47, "#eef6f2", 2, { line: false }); } },
       face(g, t) { const c = "#e6dcc2"; for (const x of [-6, 2]) { for (let i = 0; i < 4; i++) { g.dot(x + i, 28, c); g.dot(x + i, 32, c); } for (let y = 29; y < 32; y++) { if (x < 0) g.dot(x, y, c); else g.dot(x + 3, y, c); } } g.dot(-2, 29, c); g.dot(-1, 29, c); g.dot(0, 29, c); g.dot(1, 29, c); },
-      hat(g, t, [a, b]) { if (t === 1) return; if (t === 2) { g.paint([[18, -5, 4], [19, -7, 6], [20, -8, 7], [21, -8, 7], [22, -8, 7], [23, -8, 7], [24, -9, 8]], b); g.box(-9, 24, 8, 25, b); return; } g.paint([[18, -5, 4], [19, -7, 6], [20, -8, 7], [21, -9, 8], [22, -9, 8], [23, -9, 8], [24, -9, 8]], a); g.box(-9, 24, 8, 25, "#27343a"); g.box(-3, 22, 0, 25, "#f3fdf8", { flat: true }); },
-      hatY: 24, noHat: [1],
+      hat(g, t, [a, b]) {
+        const c = t === 1 ? "#7b6a78" : b, r = ramp(c), rib = (x) => ((x + 40) % 3 === 0 ? [r[1], r[1], r[1], r[2]] : c);
+        g.paint([[16, -4, 3], [17, -6, 5], [18, -7, 6], [19, -8, 7], [20, -8, 7], [21, -8, 7], [22, -8, 7]], rib); g.box(-9, 22, 8, 25, rib);
+        if (t > 1) { g.ell(-3, 14, 2.4, 2, "#e9dfc8"); } else patch(g, 3, 18, "#c9b27a");
+        if (t === 3) { g.box(-9, 23, 8, 23, "#27343a", { flat: true, line: false }); g.box(-6, 21, -2, 25, "#27343a"); g.box(-5, 22, -3, 24, "#f3fdf8", { flat: true, line: false }); }
+      },
+      hatY: 25,
     },
     hippie: {
       name: "Hippie", creature: "Opalescent nudibranch", trait: "Flame-tipped frills on the shoulders and two horns",
@@ -430,17 +458,27 @@
       hatY: 24,
     },
     forager: {
-      name: "Forager", creature: "Lewis's moon snail", trait: "A spiral shell on the back and two soft feelers",
+      name: "Forager", creature: "Lewis's moon snail", trait: "A shell overgrown with mushrooms, shedding spores as they walk",
       tiers: ["Trail wanderer", "Basket keeper", "Moss warden"],
       dyes: { moss: ["#5d7a34", "#c98a3c"], bark: ["#7d5236", "#d9b25a"], lichen: ["#7f9a86", "#c65a3c"] },
       look: { skin: "honey", hair: "crop", hairCol: "brown", beard: "moustache", build: "curvy" },
       traitBack(g) {
         const x = 12, y = 42; g.ell(x, y, 11, 11.5, "#cdb189"); g.paint([], "#000000");
         const r = ramp("#a9825a"); for (let i = 0; i < 90; i++) { const a = i / 7.5, d = 10.4 - i * 0.105; g.dot(Math.round(x + 1 + Math.cos(a) * d), Math.round(y + Math.sin(a) * d), r[i % 9 < 7 ? 1 : 2]); }
-        for (const [i, j] of [[14, 33], [15, 33], [18, 36], [11, 32]]) g.dot(i, j, "#f7ead0");
+        for (const [i, j] of [[19, 48], [20, 46], [18, 50], [21, 43], [20, 47]]) g.dot(i, j, "#7f9a4a");
+        shroom(g, 13, 32, "#c4502f", true); shroom(g, 20, 36, "#e8a23a"); shroom(g, 22, 41, "#e8a23a");
       },
       traitSkin(g) { for (const [x, y] of [[-5, 42], [4, 41], [-4, 49], [3, 50], [5, 46]]) g.dot(x, y, "#e2c39c"); },
       traitArm(g) { g.arms(54, 57, "#d9b896", 0); },
+      // Drawn over the clothes: they push up through whatever is worn.
+      traitOver(g) {
+        const l = g.armSpan(-1, 40), e = g.armSpan(1, 49), sh = "#d9b27c";
+        shroom(g, l[0] + 1, 39, "#e8a23a", true); shroom(g, l[0] - 1, 41, "#c4502f");
+        for (const y of [46, 49]) { g.dot(e[1] + 1, y, sh); g.dot(e[1] + 2, y, sh); g.dot(e[1] + 1, y + 1, "#8a6238"); g.dot(e[1], y, "#f0d9a8"); }
+      },
+      air(g, tick) {
+        for (let i = 0; i < 13; i++) { const life = (tick + i * 5) % 26, x = -20 + ((i * 17) % 44) + Math.round(Math.sin((life + i * 3) / 4) * 2), y = 50 - ((i * 7) % 16) - life; if (y > 1 && !g.get(x, y)) { g.dot(x, y, life > 18 ? "#a9b06a" : i % 3 ? "#e6e08a" : "#fff7c4"); } }
+      },
       traitHead(g, hat) { const y0 = hat ? 24 : 21; for (const s of [-1, 1]) { for (let k = 0; k < 7; k++) { const x = s > 0 ? 7 + Math.floor(k / 2) : -8 - Math.floor(k / 2); g.dot(x, y0 - k, "#e2c39c"); g.dot(x + s, y0 - k, "#b58f69"); } const e = s > 0 ? 11 : -12; g.ell(e, y0 - 8, 1.2, 1.2, "#e2c39c"); g.dot(e, y0 - 8, "#1d1a2b"); } },
       item(g, t) {
         const [x] = g.hand(-1), c = t === 1 ? "#a08a5c" : "#c08a4a";
@@ -537,7 +575,8 @@
   // ---------- compose ----------
   const ORDER = Object.keys(CHARACTERS);
   function defaults(id) { const c = CHARACTERS[id]; return { ...c.look, tier: 2, dye: Object.keys(c.dyes)[0], base: "band", off: [] }; }
-  // look: see defaults(). opts.frame 1 is the breathing frame, opts.blink closes the eyes.
+  // look: see defaults(). opts.frame 1 is the breathing frame, opts.blink closes
+  // the eyes, opts.outline false leaves off the dark line around the figure.
   function draw(id, look, opts = {}) {
     const c = CHARACTERS[id], t = look.tier, d = c.dyes[look.dye] || Object.values(c.dyes)[0];
     const L = { ...look, skin: SKINS[look.skin], hairCol: HAIR_COLOURS[look.hairCol] }, g = painter(look.build);
@@ -561,7 +600,8 @@
     hairFront(g, L, cover); if (hat) run("hat", t, d); run("traitHead", hat && !!cover);
     // Breathing: everything above the waist settles by one pixel.
     if (opts.frame === 1) for (let y = 48; y > 0; y--) for (let x = 0; x < W; x++) g.px[y * W + x] = g.px[(y - 1) * W + x];
-    g.outline();
+    if (opts.outline !== false) g.outline();
+    if (opts.air !== false) run("air", opts.tick || 0); // loose particles: never outlined
     return g.px;
   }
   // RGBA bytes for ImageData or a PNG encoder.
